@@ -1,0 +1,16 @@
+{
+  "name": "KB HUATES - Menú",
+  "short_name": "KB HUATES",
+  "description": "Ordena los mejores huates de la zona",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "KBHUATES.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
