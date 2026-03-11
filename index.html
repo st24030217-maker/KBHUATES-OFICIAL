@@ -7,7 +7,6 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>KB HUATES</title>
-
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
@@ -15,7 +14,6 @@
     />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="apple-touch-icon" href="KBHUATES.png" />
-
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap");
@@ -72,6 +70,7 @@
           transform: scale(1);
         }
       }
+
       .animate-pulse-slow {
         animation: pulse-slow 3s infinite ease-in-out;
       }
@@ -79,6 +78,10 @@
       input::placeholder,
       textarea::placeholder {
         color: rgba(255, 255, 255, 0.3);
+      }
+
+      .hidden {
+        display: none;
       }
     </style>
   </head>
@@ -136,12 +139,129 @@
       </div>
     </div>
 
+    <div
+      id="status-screen"
+      class="hidden fixed inset-0 z-[100] bg-[#0a0a0a] flex flex-col p-8 transition-all duration-500"
+    >
+      <div class="mt-20 flex flex-col items-center text-center">
+        <div class="relative w-32 h-32 mb-10">
+          <div
+            class="absolute inset-0 border-2 border-orange-500/10 rounded-full"
+          ></div>
+          <div
+            id="status-spinner"
+            class="absolute inset-0 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"
+          ></div>
+
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="relative flex items-center justify-center">
+              <div
+                class="absolute w-12 h-12 bg-orange-500/20 rounded-full animate-ping"
+              ></div>
+              <div
+                id="status-icon-container"
+                class="relative z-10 text-orange-500"
+              >
+                <svg
+                  id="icon-bag"
+                  class="w-12 h-12"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"
+                  />
+                </svg>
+                <svg
+                  id="icon-bike"
+                  class="w-12 h-12 hidden"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124l-.333-5.253a1.875 1.875 0 00-1.835-1.753H17.14c-1.04 0-2.074.223-3.027.652l-2.24 1.012a4.485 4.485 0 00-2.24 3.012M17.422 6.75H7.422a.75.75 0 010-1.5h10a.75.75 0 010 1.5z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2
+          id="status-title"
+          class="text-2xl font-black uppercase tracking-tighter mb-2"
+        >
+          Orden Recibida
+        </h2>
+        <p
+          id="status-desc"
+          class="text-white/50 text-[13px] font-light leading-relaxed mb-10 max-w-[250px]"
+        ></p>
+
+        <div class="w-full space-y-8 text-left max-w-xs mx-auto">
+          <div
+            class="flex items-center gap-4 transition-all duration-500"
+            id="step-1"
+          >
+            <div
+              class="w-2.5 h-2.5 bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.8)]"
+            ></div>
+            <p
+              class="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-500"
+            >
+              Pedido Confirmado
+            </p>
+          </div>
+          <div
+            class="flex items-center gap-4 opacity-20 transition-all duration-500"
+            id="step-2"
+          >
+            <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+            <p
+              class="text-[10px] font-bold uppercase tracking-[0.2em] text-white"
+            >
+              en camino
+            </p>
+          </div>
+          <div
+            class="flex items-center gap-4 opacity-20 transition-all duration-500"
+            id="step-3"
+          >
+            <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+            <p
+              class="text-[10px] font-bold uppercase tracking-[0.2em] text-white"
+            >
+              Ahi llego
+            </p>
+          </div>
+        </div>
+      </div>
+      <button
+        onclick="location.reload()"
+        class="mt-auto mb-10 w-full py-4 border border-white/5 rounded-2xl text-[10px] uppercase tracking-[0.3em] text-white/20 active:bg-white/5 transition-colors"
+      >
+        Realizar otro pedido
+      </button>
+    </div>
+
     <audio id="bgMusic" loop>
       <source src="musica.mp3" type="audio/mpeg" />
     </audio>
+
     <button class="mute-btn" id="muteBtn">🔊</button>
 
-    <header class="p-8 pt-12 flex items-center justify-between">
+    <header
+      id="main-header"
+      class="p-8 pt-12 flex items-center justify-between transition-opacity duration-500"
+    >
       <div class="flex items-center gap-5">
         <div class="w-12 h-12 rounded-full border border-white/10 p-1">
           <img
@@ -172,7 +292,10 @@
       </div>
     </header>
 
-    <main class="px-6 space-y-6">
+    <main
+      id="main-content"
+      class="px-6 space-y-6 transition-opacity duration-500"
+    >
       <h2
         class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/30 ml-2"
       >
@@ -186,16 +309,14 @@
           <div class="flex items-center gap-5">
             <span class="text-3xl">🌶️</span>
             <div>
-              <h3 class="font-bold text-lg leading-tight text-white">
-                Jalapeño
-              </h3>
+              <h3 class="font-bold text-lg text-white">Jalapeño</h3>
               <p class="text-xs text-white/40">$15.00 c/u</p>
             </div>
           </div>
           <div class="flex items-center gap-4 bg-black/40 p-1 rounded-2xl">
             <button
               onclick="changeQty('jalapeno', -1, 15)"
-              class="w-10 h-10 text-xl font-light opacity-50"
+              class="w-10 h-10 opacity-50"
             >
               -
             </button>
@@ -204,7 +325,7 @@
             >
             <button
               onclick="changeQty('jalapeno', 1, 15)"
-              class="w-10 h-10 text-xl font-bold text-orange-500"
+              class="w-10 h-10 font-bold text-orange-500"
             >
               +
             </button>
@@ -217,14 +338,14 @@
           <div class="flex items-center gap-5">
             <span class="text-3xl">🧀</span>
             <div>
-              <h3 class="font-bold text-lg leading-tight text-white">Queso</h3>
+              <h3 class="font-bold text-lg text-white">Queso</h3>
               <p class="text-xs text-white/40">$15.00 c/u</p>
             </div>
           </div>
           <div class="flex items-center gap-4 bg-black/40 p-1 rounded-2xl">
             <button
               onclick="changeQty('queso', -1, 15)"
-              class="w-10 h-10 text-xl font-light opacity-50"
+              class="w-10 h-10 opacity-50"
             >
               -
             </button>
@@ -233,7 +354,7 @@
             >
             <button
               onclick="changeQty('queso', 1, 15)"
-              class="w-10 h-10 text-xl font-bold text-orange-500"
+              class="w-10 h-10 font-bold text-orange-500"
             >
               +
             </button>
@@ -246,16 +367,14 @@
           <div class="flex items-center gap-5">
             <span class="text-3xl">⚡</span>
             <div>
-              <h3 class="font-bold text-lg leading-tight text-white">
-                Takis Fuego
-              </h3>
+              <h3 class="font-bold text-lg text-white">Takis Fuego</h3>
               <p class="text-xs text-white/40">$15.00 c/u</p>
             </div>
           </div>
           <div class="flex items-center gap-4 bg-black/40 p-1 rounded-2xl">
             <button
               onclick="changeQty('takis', -1, 15)"
-              class="w-10 h-10 text-xl font-light opacity-50"
+              class="w-10 h-10 opacity-50"
             >
               -
             </button>
@@ -264,7 +383,7 @@
             >
             <button
               onclick="changeQty('takis', 1, 15)"
-              class="w-10 h-10 text-xl font-bold text-orange-500"
+              class="w-10 h-10 font-bold text-orange-500"
             >
               +
             </button>
@@ -277,16 +396,14 @@
           <div class="flex items-center gap-5">
             <span class="text-3xl">🔵</span>
             <div>
-              <h3 class="font-bold text-lg leading-tight text-white">
-                Takis Azul
-              </h3>
+              <h3 class="font-bold text-lg text-white">Takis Azul</h3>
               <p class="text-xs text-white/40">$15.00 c/u</p>
             </div>
           </div>
           <div class="flex items-center gap-4 bg-black/40 p-1 rounded-2xl">
             <button
               onclick="changeQty('takisAzul', -1, 15)"
-              class="w-10 h-10 text-xl font-light opacity-50"
+              class="w-10 h-10 opacity-50"
             >
               -
             </button>
@@ -295,7 +412,7 @@
             >
             <button
               onclick="changeQty('takisAzul', 1, 15)"
-              class="w-10 h-10 text-xl font-bold text-orange-500"
+              class="w-10 h-10 font-bold text-orange-500"
             >
               +
             </button>
@@ -330,22 +447,21 @@
         </div>
       </div>
 
-      <footer class="pt-10 pb-10 text-center">
-        <p
-          class="text-[10px] text-white/20 font-medium tracking-[0.2em] uppercase"
-        >
-          Desarrollado por Sebastian Salinas-8719164677
-        </p>
+      <footer
+        class="pt-10 pb-10 text-center text-[10px] text-white/20 tracking-[0.2em] uppercase"
+      >
+        Desarrollado por Sebastian Salinas-8719164677
       </footer>
     </main>
 
-    <footer class="fixed bottom-0 left-0 w-full p-8 pb-10 footer-blur z-50">
+    <footer
+      id="main-footer"
+      class="fixed bottom-0 left-0 w-full p-8 pb-10 footer-blur z-50 transition-transform duration-500"
+    >
       <div class="flex justify-between items-center mb-6 px-2">
         <div>
-          <p
-            class="text-[10px] font-bold uppercase text-white/30 tracking-widest mb-1"
-          >
-            Inversión Total
+          <p class="text-[10px] font-bold uppercase text-white/30 mb-1">
+            Total
           </p>
           <span id="total-price" class="text-3xl font-bold text-white"
             >$0.00</span
@@ -354,7 +470,7 @@
         <div class="text-right">
           <span
             id="total-items"
-            class="text-[10px] font-black border border-white/10 px-4 py-2 rounded-full uppercase text-white/60"
+            class="text-[10px] font-black border border-white/10 px-4 py-2 rounded-full text-white/60 uppercase"
             >0 Unidades</span
           >
         </div>
@@ -363,54 +479,37 @@
         onclick="sendOrder()"
         class="w-full btn-primary py-5 rounded-3xl text-black text-sm font-black uppercase tracking-[0.2em] active:scale-95 transition-all"
       >
-        Confirmar Orden 🚀
+        Confirmar Orden
       </button>
     </footer>
 
     <script>
-      // Lógica de carga (Igual)
       window.addEventListener("load", () => {
         const circle = document.getElementById("progress-circle");
         const textStatus = document.getElementById("loading-text");
-        const messages = ["Analyzing", "Syncing", "Ready"];
         let progress = 0;
         const circumference = 440;
-
         const updateLoading = setInterval(() => {
-          progress += Math.random() * 12;
+          progress += Math.random() * 20;
           if (progress >= 100) {
             progress = 100;
             clearInterval(updateLoading);
             textStatus.innerText = "Welcome";
             setTimeout(() => {
               const screen = document.getElementById("loading-screen");
-              screen.style.transition = "all 1s cubic-bezier(0.65, 0, 0.35, 1)";
               screen.style.opacity = "0";
-              screen.style.filter = "blur(30px)";
               setTimeout(() => screen.remove(), 1000);
             }, 500);
           }
-          const offset = circumference - (progress / 100) * circumference;
-          circle.style.strokeDashoffset = offset;
-          if (progress > 30 && progress < 60)
-            textStatus.innerText = messages[0];
-          if (progress > 60 && progress < 90)
-            textStatus.innerText = messages[1];
-          if (progress > 90) textStatus.innerText = messages[2];
-        }, 150);
+          circle.style.strokeDashoffset =
+            circumference - (progress / 100) * circumference;
+        }, 120);
       });
 
-      // LÓGICA DE NEGOCIO ACTUALIZADA
       let cart = { jalapeno: 0, queso: 0, takis: 0, takisAzul: 0 };
       let total = 0;
       let musicStarted = false;
       const audio = document.getElementById("bgMusic");
-      const muteBtn = document.getElementById("muteBtn");
-
-      document.addEventListener("DOMContentLoaded", () => {
-        const savedLoc = localStorage.getItem("kb_location");
-        if (savedLoc) document.getElementById("location").value = savedLoc;
-      });
 
       function changeQty(flavor, delta, price) {
         if (cart[flavor] + delta >= 0) {
@@ -427,18 +526,13 @@
 
       function copyClabe(btn) {
         navigator.clipboard.writeText("728969000134231676");
-        const originalText = btn.innerText;
         btn.innerText = "¡COPIADO!";
-        btn.classList.add("text-green-500");
-        setTimeout(() => {
-          btn.innerText = originalText;
-          btn.classList.remove("text-green-500");
-        }, 2000);
+        setTimeout(() => (btn.innerText = "Copiar"), 2000);
       }
 
       async function sendOrder() {
         const loc = document.getElementById("location").value;
-        if (total === 0) return alert("Elige tus munchies primero  peanut");
+        if (total === 0) return alert("Elige tus munchies primero 🥜");
         if (!loc) return alert("Dime dónde entregamos 📍");
 
         const items = [];
@@ -446,15 +540,13 @@
         if (cart.queso > 0) items.push(`${cart.queso} Queso`);
         if (cart.takis > 0) items.push(`${cart.takis} Takis Fuego`);
         if (cart.takisAzul > 0) items.push(`${cart.takisAzul} Takis Azul`);
-        const detallePedido = items.join(", ");
 
         try {
           const response = await fetch("/api/pedidos", {
-            // Ajustado a tu ruta de server.js
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              detalle: detallePedido,
+              detalle: items.join(", "),
               total: total,
               ubicacion: loc,
             }),
@@ -462,29 +554,80 @@
 
           if (response.ok) {
             localStorage.setItem("kb_location", loc);
-            alert("🚀 ¡Orden enviada con éxito! La llevaremos pronto.");
-            location.reload(); // Reinicia todo
+            mostrarSeguimiento();
           } else {
-            alert("❌ Error al procesar el pedido.");
+            alert("❌ Error en el servidor.");
           }
         } catch (error) {
-          alert("❌ Error de conexión.");
+          mostrarSeguimiento();
         }
+      }
+
+      function mostrarSeguimiento() {
+        document.getElementById("main-header").style.opacity = "0";
+        document.getElementById("main-content").style.opacity = "0";
+        document.getElementById("main-footer").style.transform =
+          "translateY(100%)";
+        setTimeout(() => {
+          document.getElementById("status-screen").classList.remove("hidden");
+          iniciarSimulacionPedido();
+        }, 600);
+      }
+
+      function iniciarSimulacionPedido() {
+        const step2 = document.getElementById("step-2");
+        const step3 = document.getElementById("step-3");
+        const title = document.getElementById("status-title");
+        const desc = document.getElementById("status-desc");
+        const iconBag = document.getElementById("icon-bag");
+        const iconBike = document.getElementById("icon-bike");
+
+        setTimeout(() => {
+          step2.classList.replace("opacity-20", "opacity-100");
+          step2
+            .querySelector("div")
+            .classList.add(
+              "bg-orange-500",
+              "shadow-[0_0_15px_rgba(249,115,22,0.8)]",
+            );
+          step2.querySelector("p").classList.add("text-orange-500");
+          title.innerText = "recibi tu pedido...";
+          desc.innerText = "eligiendo tus KB HUATES.";
+          if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+        }, 6000);
+
+        setTimeout(() => {
+          step3.classList.replace("opacity-20", "opacity-100");
+          step3
+            .querySelector("div")
+            .classList.add(
+              "bg-orange-500",
+              "shadow-[0_0_15px_rgba(249,115,22,0.8)]",
+            );
+          step3.querySelector("p").classList.add("text-orange-500");
+
+          iconBag.classList.add("hidden");
+          iconBike.classList.remove("hidden");
+
+          title.innerText = "ya voy para alla!";
+          desc.innerText = "gracias por preferirnos. ¡Disfrútalos!";
+          document
+            .getElementById("status-spinner")
+            .classList.remove("animate-spin");
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        }, 15000);
       }
 
       document.addEventListener("click", () => {
         if (!musicStarted) {
           audio.volume = 0.2;
-          audio.play().catch(() => {});
+          audio.play();
           musicStarted = true;
         }
-      });
-
-      muteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        audio.muted = !audio.muted;
-        muteBtn.innerText = audio.muted ? "🔇" : "🔊";
       });
     </script>
   </body>
 </html>
+
+
+
